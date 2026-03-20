@@ -12,6 +12,8 @@ export default function MANA_Game() {
   const [fireworks, setFireworks] = useState([]);
   const [showCongrats, setShowCongrats] = useState(false);
   const [nukeCount, setNukeCount] = useState(0);
+  const [paypalHover, setPaypalHover] = useState(false);
+  const [escapingStars, setEscapingStars] = useState([]);
   const targetHitTimeoutRef = useRef(null);
 
   const TARGET = 1000000000;
@@ -53,10 +55,14 @@ export default function MANA_Game() {
   const updateGlobalStats = async () => {
     try {
       const res = await fetch('/api/stats');
+      if (!res.ok) throw new Error('Failed to fetch stats');
       const data = await res.json();
-      setGlobalClicks(data.total);
-      if (data.total >= TARGET && !isNuking) triggerNuke();
-    } catch (e) { console.error("Sync error"); }
+      setGlobalClicks(data.total || 0);
+      if ((data.total || 0) >= TARGET && !isNuking) triggerNuke();
+    } catch (e) {
+      console.error("Sync error:", e);
+      setGlobalClicks(0);
+    }
   };
 
   const triggerNuke = async () => {
@@ -358,13 +364,62 @@ export default function MANA_Game() {
       </div>
 
       {/* PayPal Donate Button */}
-      <div className="absolute bottom-12 left-4 z-10">
+      <motion.div
+        className="fixed bottom-6 left-32 z-10 flex flex-col items-center"
+        onHoverStart={() => {
+          setPaypalHover(true);
+          // Créer des étoiles qui s'échappent
+          const newStars = Array.from({ length: 6 }, (_, i) => ({
+            id: Math.random(),
+            angle: (i / 6) * Math.PI * 2
+          }));
+          setEscapingStars(newStars);
+          setTimeout(() => setEscapingStars([]), 800);
+        }}
+        onHoverEnd={() => setPaypalHover(false)}
+        animate={{
+          scale: paypalHover ? 1.1 : 1,
+          filter: paypalHover ? "brightness(1.2)" : "brightness(1)"
+        }}
+        transition={{ type: "spring", stiffness: 400, damping: 10 }}
+      >
+        <p className="text-sm text-gray-600 mb-2 text-center">Give your money so that capitalism can continue</p>
+        {/* Étoiles qui s'échappent */}
+        <AnimatePresence>
+          {escapingStars.map(star => (
+            <motion.div
+              key={star.id}
+              initial={{ x: 0, y: 0, opacity: 1, scale: 1 }}
+              animate={{
+                x: Math.cos(star.angle) * 120,
+                y: Math.sin(star.angle) * 120,
+                opacity: 0,
+                scale: 0,
+                rotate: Math.random() * 360
+              }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-2xl pointer-events-none"
+            >
+              ⭐
+            </motion.div>
+          ))}
+        </AnimatePresence>
+
         <form action="https://www.paypal.com/donate" method="post" target="_blank">
           <input type="hidden" name="hosted_button_id" value="3HU26LZ73WNMU" />
-          <input type="image" src="https://www.paypalobjects.com/en_US/FR/i/btn/btn_donateCC_LG.gif" border="0" name="submit" title="PayPal - The safer, easier way to pay online!" alt="Donate with PayPal button" />
+          <button
+            type="submit"
+            className="cursor-pointer hover:drop-shadow-lg transition-all bg-none border-none p-0"
+          >
+            <img
+              src="/donate.jpg"
+              alt="Donate with PayPal"
+              className="w-80 h-auto"
+            />
+          </button>
           <img alt="" border="0" src="https://www.paypal.com/en_FR/i/scr/pixel.gif" width="1" height="1" />
         </form>
-      </div>
+      </motion.div>
 
 
       {/* Compteur Nuke - Bottom Right */}
