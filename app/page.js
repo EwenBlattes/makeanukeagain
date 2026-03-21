@@ -119,7 +119,7 @@ export default function MANA_Game() {
 
 
   return (
-    <main className="relative min-h-screen bg-white overflow-hidden flex flex-col items-center justify-between p-6 text-black">
+    <main className="relative min-h-screen bg-white overflow-x-hidden flex flex-col items-center justify-between p-6 text-black md:justify-between md:flex-col md:p-6">
       
       {/* Bouton Macarena */}
       <div className="absolute top-4 right-4 z-50 flex flex-col items-center">
@@ -314,15 +314,22 @@ export default function MANA_Game() {
         </motion.button>
       </div>
 
-      {/* Instructions */}
-      <div className="text-center z-10 max-w-2xl">
+      {/* Instructions - Desktop only */}
+      <div className="hidden md:block text-center z-10 max-w-2xl">
         <p className="text-sm uppercase font-bold text-gray-600 mb-1">⚠️ Satirical joke ⚠️</p>
         <p className="text-lg font-black uppercase mb-1">CLICK ON TRUMP</p>
         <p className="text-sm font-bold text-red-600">To reach 1,000,000,000 clicks and get the nuke</p>
       </div>
 
-      {/* Stats Persos */}
-      <div className="relative w-full max-w-md z-10">
+      {/* Instructions - Mobile (in flow) */}
+      <div className="md:hidden text-center z-10 max-w-2xl px-4">
+        <p className="text-[10px] uppercase font-bold text-gray-600 mb-1">⚠️ Satirical joke ⚠️</p>
+        <p className="text-sm font-black uppercase mb-1">CLICK ON TRUMP</p>
+        <p className="text-[10px] font-bold text-red-600">To reach 1B clicks and get the nuke</p>
+      </div>
+
+      {/* Stats Persos - Desktop only */}
+      <div className="hidden md:block relative w-full max-w-md z-10">
         <p className="text-xs text-gray-600 mb-2 text-center">Your clicks are saved only in your browser's local storage.</p>
         <div className="bg-black text-white p-6 border-t-[10px] border-red-600">
         <div className="flex justify-between items-end">
@@ -363,9 +370,9 @@ export default function MANA_Game() {
         </div>
       </div>
 
-      {/* PayPal Donate Button */}
+      {/* PayPal Donate Button - Desktop (fixed) */}
       <motion.div
-        className="fixed bottom-6 left-32 z-10 flex flex-col items-center"
+        className="hidden md:flex fixed bottom-6 left-32 z-10 flex-col items-center"
         onHoverStart={() => {
           setPaypalHover(true);
           // Créer des étoiles qui s'échappent
@@ -421,9 +428,79 @@ export default function MANA_Game() {
         </form>
       </motion.div>
 
+      {/* Mobile Group (Personal Contribution + Nukes + Donate) - in flow */}
+      <div className="md:hidden z-10 flex flex-col items-center gap-2 px-4">
+        {/* Personal Contribution - Mobile */}
+        <div className="bg-black text-white px-3 py-2 border-t-[6px] border-red-600">
+          <p className="text-[8px] uppercase opacity-60">Personal Contribution</p>
+          <p className="text-xl font-black">{clicks.toLocaleString()}</p>
+        </div>
 
-      {/* Compteur Nuke - Bottom Right */}
-      <div className="absolute bottom-4 right-4 z-10 bg-red-600 text-white px-4 py-3 border-4 border-black font-bold text-center">
+        {/* Nukes Activated - Mobile */}
+        <div className="bg-red-600 text-white px-3 py-2 border-2 border-black font-bold text-center">
+          <p className="text-[8px] uppercase opacity-80">Nukes</p>
+          <p className="text-2xl font-black">☢️ {nukeCount}</p>
+        </div>
+      </div>
+
+      {/* PayPal Donate Button - Mobile (in flow) */}
+      <motion.div
+        className="md:hidden z-10 flex flex-col items-center px-4"
+        onHoverStart={() => {
+          setPaypalHover(true);
+          const newStars = Array.from({ length: 6 }, (_, i) => ({
+            id: Math.random(),
+            angle: (i / 6) * Math.PI * 2
+          }));
+          setEscapingStars(newStars);
+          setTimeout(() => setEscapingStars([]), 800);
+        }}
+        onHoverEnd={() => setPaypalHover(false)}
+        animate={{
+          scale: paypalHover ? 1.1 : 1,
+          filter: paypalHover ? "brightness(1.2)" : "brightness(1)"
+        }}
+        transition={{ type: "spring", stiffness: 400, damping: 10 }}
+      >
+        <p className="text-xs text-gray-600 mb-2 text-center">Give your money so that capitalism can continue</p>
+        <AnimatePresence>
+          {escapingStars.map(star => (
+            <motion.div
+              key={star.id}
+              initial={{ x: 0, y: 0, opacity: 1, scale: 1 }}
+              animate={{
+                x: Math.cos(star.angle) * 120,
+                y: Math.sin(star.angle) * 120,
+                opacity: 0,
+                scale: 0,
+                rotate: Math.random() * 360
+              }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-2xl pointer-events-none"
+            >
+              ⭐
+            </motion.div>
+          ))}
+        </AnimatePresence>
+
+        <form action="https://www.paypal.com/donate" method="post" target="_blank">
+          <input type="hidden" name="hosted_button_id" value="3HU26LZ73WNMU" />
+          <button
+            type="submit"
+            className="cursor-pointer hover:drop-shadow-lg transition-all bg-none border-none p-0"
+          >
+            <img
+              src="/donate.jpg"
+              alt="Donate with PayPal"
+              className="w-40 h-auto"
+            />
+          </button>
+          <img alt="" border="0" src="https://www.paypal.com/en_FR/i/scr/pixel.gif" width="1" height="1" />
+        </form>
+      </motion.div>
+
+      {/* Compteur Nuke - Desktop only */}
+      <div className="hidden md:block absolute bottom-4 right-4 z-10 bg-red-600 text-white px-4 py-3 border-4 border-black font-bold text-center">
         <p className="text-[10px] uppercase opacity-80">Nukes Activated</p>
         <p className="text-5xl font-black">☢️ {nukeCount}</p>
       </div>
