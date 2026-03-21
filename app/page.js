@@ -290,7 +290,7 @@ export default function MANA_Game() {
           <motion.img
             src="/usa_president.jpg"
             className="w-full h-full object-cover grayscale"
-            alt="target"
+            alt="Donald Trump - Click target for Make a Nuke Again satirical clicker game"
             animate={{
               filter: targetHit ? "brightness(2.2)" : "brightness(1)"
             }}
@@ -420,7 +420,7 @@ export default function MANA_Game() {
           >
             <img
               src="/donate.jpg"
-              alt="Donate with PayPal"
+              alt="Donate to Make a Nuke Again - Support the satirical Trump clicker game via PayPal"
               className="w-80 h-auto"
             />
           </button>
@@ -491,7 +491,7 @@ export default function MANA_Game() {
           >
             <img
               src="/donate.jpg"
-              alt="Donate with PayPal"
+              alt="Donate to Make a Nuke Again - Support the satirical Trump clicker game via PayPal"
               className="w-40 h-auto"
             />
           </button>
