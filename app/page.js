@@ -119,7 +119,7 @@ export default function MANA_Game() {
 
 
   return (
-    <main className="relative min-h-screen bg-white overflow-x-hidden flex flex-col items-center justify-between p-6 text-black md:justify-between md:flex-col md:p-6">
+    <main className="relative min-h-screen bg-white overflow-x-hidden flex flex-col items-center justify-between p-6 pt-20 md:pt-6 text-black md:justify-between md:flex-col md:p-6">
       
       {/* Bouton Macarena */}
       <div className="absolute top-4 right-4 z-50 flex flex-col items-center">
