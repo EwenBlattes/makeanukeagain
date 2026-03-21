@@ -240,18 +240,18 @@ export default function MANA_Game() {
       </AnimatePresence>
 
       {/* Barre Mondiale */}
-      <div className="w-full max-w-2xl text-center z-10">
-        <h1 className="text-4xl font-black uppercase italic mb-4 tracking-tighter text-red-600">
+      <div className="w-full max-w-2xl text-center z-10 px-2">
+        <h1 className="responsive-score font-black uppercase italic mb-2 md:mb-4 tracking-tighter text-red-600">
           {globalClicks.toLocaleString()} / 1,000,000,000
         </h1>
-        <div className="w-full h-12 bg-gray-100 border-4 border-black relative">
+        <div className="w-full h-8 md:h-12 bg-gray-100 border-2 md:border-4 border-black relative">
           <motion.div
             className="h-full bg-red-600"
             animate={{ width: `${(globalClicks / TARGET) * 100}%` }}
           />
         </div>
-        <p className="text-red-600 font-bold animate-pulse mt-2 uppercase text-sm">
-          {Math.round((globalClicks / TARGET) * 100)}% - Activate Nuke at 1,000,000,000
+        <p className="text-red-600 font-bold animate-pulse mt-1 md:mt-2 uppercase text-[10px] md:text-sm">
+          {Math.round((globalClicks / TARGET) * 100)}% - Activate Nuke
         </p>
       </div>
 

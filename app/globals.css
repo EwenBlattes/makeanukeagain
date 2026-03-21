@@ -15,3 +15,8 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
+/* Responsive text sizing for global score */
+.responsive-score {
+  font-size: clamp(1rem, 5vw, 2.25rem);
+}
